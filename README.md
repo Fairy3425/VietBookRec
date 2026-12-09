@@ -1,5 +1,10 @@
 # VietBookRec — Temporal & Semantic Vietnamese Book Recommendation
 
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.35%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 A clean, modular recommender systems benchmark and library built on **1.36M Vietnamese book interactions** with original purchase timestamps, evaluating **18 models** across two future holdout windows (`test` and `test2`, **6,094 unique users**).
 
 VietBookRec combines **exponential temporal recency weighting**, **closed-form semantic linear autoencoders (Semantic EASE)**, **LLM-enhanced graph alignment (RLMRec & AlphaRec)**, and **two-stage candidate fusion** under a strict, leakage-free global temporal evaluation protocol.
