@@ -1,0 +1,9 @@
+model: rlmrec-shuffled
+name: RLMRec with Shuffled Profiles
+seeded: true
+inherit: {model: rlmrec-ui, campaign: val}
+weights:
+  kind: age
+fixed:
+  shuffle_strata: true
+  shuffle_seed: 12345

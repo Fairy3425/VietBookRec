@@ -1,0 +1,8 @@
+model: rlmrec-raw
+name: RLMRec with Raw Metadata
+seeded: true
+inherit: {model: rlmrec-ui, campaign: val}
+weights:
+  kind: age
+fixed:
+  item_source: raw

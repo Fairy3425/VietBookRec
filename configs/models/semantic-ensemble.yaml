@@ -1,0 +1,23 @@
+model: semantic-ensemble
+name: Semantic Ensemble
+seeded: true
+fixed:
+  rrf_k: 60
+  top_knn: 200
+  top_seq: 200
+  top_base: 20
+  w_knn: 0.25
+  w_seq: 0.75
+  knn_component: {model: time-weighted-user-knn, campaign: val}
+  seq_component: {model: sasrec, campaign: val}
+  item_source: qwen
+  user_half_life_days: 90
+trials:
+  - {sem_source: cosine, fusion_mode: rrf, alpha: 0.10}
+  - {sem_source: cosine, fusion_mode: zscore, alpha: 0.10}
+  - {sem_source: rlmrec, sem_component: {model: rlmrec-ui, campaign: val}, fusion_mode: rrf, alpha: 0.10}
+  - {sem_source: rlmrec, sem_component: {model: rlmrec-ui, campaign: val}, fusion_mode: zscore, alpha: 0.10}
+  - {sem_source: alpharec, sem_component: {model: time-aware-alpharec, campaign: val}, fusion_mode: rrf, alpha: 0.10}
+  - {sem_source: alpharec, sem_component: {model: time-aware-alpharec, campaign: val}, fusion_mode: zscore, alpha: 0.10}
+stage2_sweep:
+  alpha: [0.05, 0.20]

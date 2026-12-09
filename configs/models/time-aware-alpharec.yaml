@@ -1,0 +1,17 @@
+model: time-aware-alpharec
+name: Time-Aware AlphaRec
+seeded: true
+inherit: {model: time-weighted-lightgcn, campaign: val}
+weights:
+  kind: age
+fixed:
+  fusion: alpharec
+  profile_source: items
+  item_source: qwen
+  score_mode: cosine
+  loss_mode: ssm
+  ssm_negatives: 128
+  ssm_tau: 0.2
+grid:
+  layers: [1, 2]
+  half_life_days: [45, 90]

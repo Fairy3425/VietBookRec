@@ -1,0 +1,10 @@
+model: time-weighted-lightgcn
+name: Time-Weighted LightGCN
+seeded: true
+inherit: {model: lightgcn, campaign: val}
+weights:
+  kind: age
+grid:
+  half_life_days: [90, 180, 365]
+limits:
+  half_life_days: [7, null]

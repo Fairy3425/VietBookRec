@@ -1,0 +1,9 @@
+model: semantic-ease
+name: Semantic EASE
+seeded: false
+inherit: {model: time-weighted-ease, campaign: val}
+fixed:
+  item_source: qwen
+  prior_k: 50
+grid:
+  rho: [0.05, 0.1, 0.2, 0.5]

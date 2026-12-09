@@ -1,0 +1,38 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+*.env
+
+# Python bytecode & packaging
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Local caches & logs
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+*.tmp
+
+# Data, experiment runs & model checkpoints (excluded for privacy and size)
+/data/
+/runs/
+hf_cache/
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

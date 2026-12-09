@@ -1,0 +1,8 @@
+model: item-knn
+name: ItemKNN
+seeded: false
+fixed:
+  idf: true
+grid:
+  k: [20, 50, 100, 200]
+  shrinkage: [0, 10, 50]

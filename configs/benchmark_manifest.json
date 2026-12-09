@@ -1,0 +1,139 @@
+{
+  "benchmark": "vietbookrec_holdout",
+  "campaign": "holdout",
+  "windows": [
+    "test",
+    "test2"
+  ],
+  "delta_threshold": 0.002,
+  "models": [
+    {
+      "model": "user-knn",
+      "selected": "runs/val/user-knn/selected.json",
+      "seeds": [17],
+      "selected_sha256": "d44775e02f9a3b2f"
+    },
+    {
+      "model": "time-weighted-user-knn",
+      "selected": "runs/val/time-weighted-user-knn/selected.json",
+      "seeds": [17],
+      "selected_sha256": "fce3e2be9e5b420b"
+    },
+    {
+      "model": "item-knn",
+      "selected": "runs/val/item-knn/selected.json",
+      "seeds": [17],
+      "selected_sha256": "800581e2996fac32"
+    },
+    {
+      "model": "time-weighted-item-knn",
+      "selected": "runs/val/time-weighted-item-knn/selected.json",
+      "seeds": [17],
+      "selected_sha256": "e839e0ff6ee46363"
+    },
+    {
+      "model": "lightgcn",
+      "selected": "runs/val/lightgcn/selected.json",
+      "seeds": [17, 42, 2026],
+      "selected_sha256": "946778e6155662ba"
+    },
+    {
+      "model": "time-weighted-lightgcn",
+      "selected": "runs/val/time-weighted-lightgcn/selected.json",
+      "seeds": [17, 42, 2026],
+      "selected_sha256": "791410098c7f9c6a"
+    },
+    {
+      "model": "sasrec",
+      "selected": "runs/val/sasrec/selected.json",
+      "seeds": [17, 42, 2026],
+      "selected_sha256": "f4d14322d5c49a25"
+    },
+    {
+      "model": "graph-time-backbone",
+      "selected": "runs/val/graph-time-backbone/selected.json",
+      "seeds": [17, 42, 2026],
+      "selected_sha256": "41978169a6334fc5"
+    },
+    {
+      "model": "rlmrec-ui",
+      "selected": "runs/val/rlmrec-ui/selected.json",
+      "seeds": [17, 42, 2026],
+      "selected_sha256": "20bfdb7864288133"
+    },
+    {
+      "model": "time-aware-alpharec",
+      "selected": "runs/val/time-aware-alpharec/selected.json",
+      "seeds": [17, 42, 2026],
+      "selected_sha256": "1c6ec777ae0e3273"
+    },
+    {
+      "model": "temporal-ensemble",
+      "selected": "runs/val/temporal-ensemble/selected.json",
+      "seeds": [17, 42, 2026],
+      "selected_sha256": "7afefc97d9cecbe2"
+    },
+    {
+      "model": "semantic-ensemble",
+      "selected": "runs/val/semantic-ensemble/selected.json",
+      "seeds": [17, 42, 2026],
+      "selected_sha256": "920c9ca4ab137a9f"
+    },
+    {
+      "model": "ease",
+      "selected": "runs/val/ease/selected.json",
+      "seeds": [17],
+      "selected_sha256": "60aa57815abc82f6"
+    },
+    {
+      "model": "time-weighted-ease",
+      "selected": "runs/val/time-weighted-ease/selected.json",
+      "seeds": [17],
+      "selected_sha256": "88172f9f6a0ba1fe"
+    },
+    {
+      "model": "semantic-ease",
+      "selected": "runs/val/semantic-ease/selected.json",
+      "seeds": [17],
+      "selected_sha256": "ed83757bbb88db3a"
+    },
+    {
+      "model": "rlmrec-raw",
+      "selected": "runs/val/rlmrec-raw/selected.json",
+      "seeds": [17],
+      "selected_sha256": "69a681e0eb702fad"
+    },
+    {
+      "model": "rlmrec-shuffled",
+      "selected": "runs/val/rlmrec-shuffled/selected.json",
+      "seeds": [17],
+      "selected_sha256": "6f5e9eed7270a8f4"
+    },
+    {
+      "model": "rlmrec-no-decay",
+      "selected": "runs/val/rlmrec-no-decay/selected.json",
+      "seeds": [17, 42, 2026],
+      "selected_sha256": "bdd6a79c6016cf17"
+    }
+  ],
+  "families": {
+    "time": [
+      {"a": "time-weighted-user-knn", "b": "user-knn"},
+      {"a": "time-weighted-item-knn", "b": "item-knn"},
+      {"a": "time-weighted-lightgcn", "b": "lightgcn"}
+    ],
+    "semantic": [
+      {"a": "rlmrec-ui", "b": "graph-time-backbone"},
+      {"a": "semantic-ensemble", "b": "temporal-ensemble"}
+    ],
+    "exploratory": [
+      {"a": "rlmrec-ui", "b": "rlmrec-raw"},
+      {"a": "rlmrec-ui", "b": "rlmrec-shuffled"},
+      {"a": "rlmrec-no-decay", "b": "rlmrec-ui"},
+      {"a": "semantic-ease", "b": "time-weighted-ease"},
+      {"a": "time-weighted-ease", "b": "ease"},
+      {"a": "time-aware-alpharec", "b": "rlmrec-ui"},
+      {"a": "rlmrec-ui", "b": "time-weighted-user-knn"}
+    ]
+  }
+}

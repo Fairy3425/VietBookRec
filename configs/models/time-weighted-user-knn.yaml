@@ -1,0 +1,10 @@
+model: time-weighted-user-knn
+name: Time-Weighted UserKNN
+seeded: false
+inherit: {model: user-knn, campaign: val}
+grid:
+  half_life_sim: [180, 365, 730, null]
+  half_life_nb: [45, 90, 180]
+limits:
+  half_life_sim: [7, null]
+  half_life_nb: [7, null]

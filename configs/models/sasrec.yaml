@@ -1,0 +1,21 @@
+model: sasrec
+name: SASRec
+seeded: true
+fixed:
+  dim: 64
+  max_len: 50
+  heads: 1
+  l2: 0.0
+  batch_size: 128
+  epochs: 200
+  eval_every: 2
+  min_epochs: 20
+  patience_epochs: 20
+  device: auto
+grid:
+  lr: [0.0005, 0.001, 0.005]
+  dropout: [0.2, 0.5]
+  blocks: [1, 2]
+limits:
+  dropout: [0.0, 0.9]
+  blocks: [1, 4]

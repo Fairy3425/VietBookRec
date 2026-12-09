@@ -1,0 +1,8 @@
+model: time-weighted-ease
+name: Time-Weighted EASE
+seeded: false
+fixed:
+  rho: 0.0
+grid:
+  half_life_days: [180, 365]
+  ridge: [100, 300, 1000, 3000]

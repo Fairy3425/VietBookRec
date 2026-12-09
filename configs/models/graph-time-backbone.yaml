@@ -1,0 +1,18 @@
+model: graph-time-backbone
+name: Time-Weighted Graph Backbone
+seeded: true
+inherit: {model: time-weighted-lightgcn, campaign: val}
+weights:
+  kind: age
+fixed:
+  half_life_days: 45
+  ssm_negatives: 128
+trials:
+  - {layers: 1, loss_mode: bpr, score_mode: dot}
+  - {layers: 3, loss_mode: bpr, score_mode: dot}
+  - {layers: 1, loss_mode: bpr, score_mode: cosine}
+  - {layers: 3, loss_mode: bpr, score_mode: cosine}
+  - {layers: 1, loss_mode: ssm, score_mode: cosine, ssm_tau: 0.1}
+  - {layers: 3, loss_mode: ssm, score_mode: cosine, ssm_tau: 0.1}
+  - {layers: 1, loss_mode: ssm, score_mode: cosine, ssm_tau: 0.2}
+  - {layers: 3, loss_mode: ssm, score_mode: cosine, ssm_tau: 0.2}

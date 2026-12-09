@@ -1,0 +1,16 @@
+model: rlmrec-ui
+name: RLMRec User-Item Alignment
+seeded: true
+inherit: {model: graph-time-backbone, campaign: val}
+weights:
+  kind: age
+fixed:
+  fusion: align
+  align_mode: user_item
+  profile_source: items
+  item_source: qwen
+  user_half_life_days: 90
+  max_align_entities: 512
+grid:
+  align_lambda: [0.03, 0.1, 0.3]
+  align_tau: [0.1, 0.2]

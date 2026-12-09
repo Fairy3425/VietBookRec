@@ -1,0 +1,8 @@
+model: rlmrec-no-decay
+name: RLMRec without User Decay
+seeded: true
+inherit: {model: rlmrec-ui, campaign: val}
+weights:
+  kind: age
+fixed:
+  user_half_life_days: null

@@ -1,0 +1,14 @@
+model: temporal-ensemble
+name: Temporal Ensemble
+seeded: true
+fixed:
+  alpha: 0.0
+  fusion_mode: rrf
+  rrf_k: 60
+  top_knn: 200
+  top_seq: 200
+  top_base: 20
+  w_knn: 0.25
+  w_seq: 0.75
+  knn_component: {model: time-weighted-user-knn, campaign: val}
+  seq_component: {model: sasrec, campaign: val}

@@ -1,0 +1,15 @@
+# Dataset construction parameters
+interim_dir: data/interim
+processed_dir: data/processed
+
+# Global temporal split based on original purchase timestamps (purchased_at).
+# train: t < T_val; val: [T_val, min(T_test, T_val + H)); test: [T_test, T_test + H)
+val_quantile: 0.80
+test_quantile: 0.90
+target_horizon_days: 180
+second_test_window: true
+
+# Per-cutoff k-core computed strictly on pre-cutoff purchases.
+k_preferred: 5
+k_fallback: 3
+min_users_for_k5: 3000

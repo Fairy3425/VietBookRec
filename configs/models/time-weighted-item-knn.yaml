@@ -1,0 +1,10 @@
+model: time-weighted-item-knn
+name: Time-Weighted ItemKNN
+seeded: false
+inherit: {model: item-knn, campaign: val}
+grid:
+  half_life_sim: [180, 365, null]
+  half_life_profile: [90, 180, 365, null]
+limits:
+  half_life_sim: [7, null]
+  half_life_profile: [7, null]
