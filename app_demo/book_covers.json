@@ -1,0 +1,263 @@
+{
+  "Nhà giả kim": {
+    "file": "1000.jpg",
+    "source": "https://tiki.vn/sach-nha-gia-kim-tai-ban-2020-p52789367.html?spid=52789368",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/product/45/3b/fc/aa81d0a534b45706ae1eee1e344e80d9.jpg",
+    "author": "Paulo Coelho",
+    "width": 300,
+    "height": 300,
+    "crop": [47, 0, 253, 300]
+  },
+  "Đắc nhân tâm": {
+    "file": "1001.png",
+    "source": "https://tiki.vn/sach-dac-nhan-tam-bia-mem-tai-ban-p111285062.html?spid=112170322",
+    "image": "https://salt.tikicdn.com/ts/product/24/76/21/b25c5dba1a2c332601befe18aaa27caf.png",
+    "author": "Dale Carnegie",
+    "width": 1139,
+    "height": 1636
+  },
+  "Tuổi trẻ đáng giá bao nhiêu?": {
+    "file": "1002.jpg",
+    "source": "https://tiki.vn/sach-tuoi-tre-dang-gia-bao-nhieu-tai-ban-p113530805.html?spid=113530807",
+    "image": "https://salt.tikicdn.com/cache/w300/ts/product/56/ce/23/64b2eaa5b859d8ba1412f1b350c3e128.jpg",
+    "author": "Rosie Nguyễn",
+    "width": 300,
+    "height": 300,
+    "crop": [47, 0, 253, 300]
+  },
+  "Cây cam ngọt của tôi": {
+    "file": "1003.jpg",
+    "source": "https://tiki.vn/sach-cay-cam-ngot-cua-toi-p74021317.html?spid=74021318",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/product/5e/18/24/2a6154ba08df6ce6161c13f4303fa19e.jpg",
+    "author": "José Mauro de Vasconcelos",
+    "width": 300,
+    "height": 300,
+    "crop": [50, 0, 251, 300]
+  },
+  "Muôn kiếp nhân sinh": {
+    "file": "1004.jpg",
+    "source": "https://tiki.vn/muon-kiep-nhan-sinh-tap-1-bia-mem-p262457316.html?spid=262457317",
+    "image": "https://salt.tikicdn.com/ts/product/1c/01/ea/6de2d9ffdbc7142e33c387332440adee.jpg",
+    "author": "Nguyên Phong",
+    "width": 1200,
+    "height": 1200,
+    "crop": [212, 16, 992, 1185]
+  },
+  "Sapiens: Lược sử loài người": {
+    "file": "1005.jpg",
+    "source": "https://tiki.vn/sach-sapiens-luoc-su-loai-nguoi-tai-ban-2022-p184419723.html?spid=184419726",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/product/54/44/ec/20755ddad37cc1e7477f9a98aed12c77.jpg",
+    "author": "Yuval Noah Harari",
+    "width": 300,
+    "height": 300,
+    "crop": [51, 0, 249, 300]
+  },
+  "Tư duy nhanh và chậm": {
+    "file": "1006.jpg",
+    "source": "https://tiki.vn/sach-tu-duy-nhanh-va-cham-tai-ban-2019-p912264.html?spid=103209965",
+    "image": "https://salt.tikicdn.com/cache/w300/ts/product/77/3c/9e/6deec49282e3416f38b46e57d1ffd79f.jpg",
+    "author": "Daniel Kahneman",
+    "width": 300,
+    "height": 300,
+    "crop": [58, 6, 249, 292]
+  },
+  "Atomic Habits": {
+    "file": "1007.jpg",
+    "source": "https://www.penguinrandomhouse.com/books/543993/atomic-habits-by-james-clear/9780735211292/",
+    "image": "https://images3.penguinrandomhouse.com/cover/9780735211292",
+    "author": "James Clear",
+    "width": 298,
+    "height": 450
+  },
+  "Rừng Na Uy": {
+    "file": "1008.jpg",
+    "source": "https://tiki.vn/sach-rung-nauy-tai-ban-p114937969.html?spid=114937971",
+    "image": "https://salt.tikicdn.com/cache/w300/ts/product/65/1f/41/28eeabed8bb8877effcd00448e775382.jpg",
+    "author": "Haruki Murakami",
+    "width": 300,
+    "height": 300,
+    "crop": [54, 0, 245, 300]
+  },
+  "Không gia đình": {
+    "file": "1009.jpg",
+    "source": "https://tiki.vn/sach-khong-gia-dinh-tai-ban-2022-p189572584.html?spid=189572585",
+    "image": "https://salt.tikicdn.com/cache/w300/ts/product/09/06/90/e6183cf691701f97c9522cd92c4d3975.jpg",
+    "author": "Hector Malot",
+    "width": 300,
+    "height": 300,
+    "crop": [49, 0, 252, 300]
+  },
+  "Số đỏ": {
+    "file": "1010.jpg",
+    "source": "https://tiki.vn/sach-so-do-vu-trong-phung-p274545381.html?spid=274545384",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/product/6a/14/f8/efe8171950a0fbe2c5a1b5f4d6ff8744.jpg",
+    "author": "Vũ Trọng Phụng",
+    "width": 300,
+    "height": 300,
+    "crop": [53, 0, 246, 300]
+  },
+  "Dế Mèn phiêu lưu ký": {
+    "file": "1011.jpg",
+    "source": "https://tiki.vn/sach-de-men-phieu-luu-ky-ngo-xuan-khoi-minh-hoa-an-ban-ki-niem-100-nam-to-hoai-p68341626.html?spid=68341627",
+    "image": "https://salt.tikicdn.com/cache/w300/ts/product/64/c8/6f/9b4023d678b79396fe19b1817183e571.jpg",
+    "author": "Tô Hoài",
+    "width": 300,
+    "height": 418
+  },
+  "Mắt biếc": {
+    "file": "1012.jpg",
+    "source": "https://www.nxbtre.com.vn/sach/mat-biec-truyen-dai-54984.html",
+    "image": "https://www.nxbtre.com.vn/Images/Book/nxbtre_full_01372019_043734.jpg",
+    "author": "Nguyễn Nhật Ánh",
+    "width": 781,
+    "height": 1231,
+    "crop": [0, 10, 781, 1227]
+  },
+  "Cho tôi xin một vé đi tuổi thơ": {
+    "file": "1013.jpg",
+    "source": "https://tiki.vn/sach-cho-toi-xin-mot-ve-di-tuoi-tho-bia-mem-tai-ban-nguyen-nhat-anh-p7369223.html?spid=7369225",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/product/8f/63/5d/e17ddc42fbf8bf15b1958222ed1939dc.jpg",
+    "author": "Nguyễn Nhật Ánh",
+    "width": 300,
+    "height": 300,
+    "crop": [61, 10, 237, 289]
+  },
+  "Bố già": {
+    "file": "1014.jpg",
+    "source": "https://tiki.vn/sach-bo-gia-bia-mem-p273119666.html?spid=279759887",
+    "image": "https://salt.tikicdn.com/cache/w300/ts/product/1a/b8/14/79d72ea0e57fa5de8e52a6c0d41add52.jpg",
+    "author": "Mario Puzo",
+    "width": 300,
+    "height": 474
+  },
+  "Hoàng tử bé": {
+    "file": "1015.jpg",
+    "source": "https://tiki.vn/sach-hoang-tu-be-tai-ban-2019-p15267827.html?spid=15267828",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/product/5c/e7/68/26838e18d7f96d562d828980520019d2.jpg",
+    "author": "Antoine De Saint-Exupéry",
+    "width": 300,
+    "height": 300,
+    "crop": [63, 12, 237, 288]
+  },
+  "Chiến binh cầu vồng": {
+    "file": "1016.jpg",
+    "source": "https://tiki.vn/sach-chien-binh-cau-vong-tai-ban-2020-p52788072.html?spid=79116075",
+    "image": "https://salt.tikicdn.com/cache/w300/ts/product/a1/ef/4f/0b39e40dca3827604c8bc4e867cc9423.jpg",
+    "author": "Andrea Hirata",
+    "width": 300,
+    "height": 300,
+    "crop": [49, 0, 251, 300]
+  },
+  "Đời ngắn đừng ngủ dài": {
+    "file": "1017.jpg",
+    "source": "https://tiki.vn/sach-doi-ngan-dung-ngu-dai-tai-ban-robin-sharma-p8835159.html?spid=8835160",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/product/57/44/86/19de0644beef19b9b885d0942f7d6f25.jpg",
+    "author": "Robin Sharma",
+    "width": 300,
+    "height": 300,
+    "crop": [64, 12, 236, 288]
+  },
+  "Hành trình về phương Đông": {
+    "file": "1018.png",
+    "source": "https://tiki.vn/sach-hanh-trinh-ve-phuong-dong-tai-ban-2021-p105663942.html?spid=105663943",
+    "image": "https://salt.tikicdn.com/ts/product/4c/e2/b7/eead9ad9fc8360f6457ed5683556d150.png",
+    "author": "Baird T Spalding",
+    "width": 1141,
+    "height": 1634
+  },
+  "Thiên tài bên trái, kẻ điên bên phải": {
+    "file": "1019.jpg",
+    "source": "https://tiki.vn/sach-thien-tai-ben-trai-ke-dien-ben-phai-tai-ban-p109017985.html?spid=109017987",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/product/7c/e8/34/4d3636aadb471cad0bf2f45d681e4f23.jpg",
+    "author": "Cao Minh",
+    "width": 300,
+    "height": 300,
+    "crop": [53, 0, 247, 300]
+  },
+  "Kẻ trộm sách": {
+    "file": "1020.jpg",
+    "source": "https://minhkhai.com.vn/store2/index.aspx?isbn=8935207000206&q=view",
+    "image": "https://minhkhai.com.vn/hinhlon/8935207000206.jpg",
+    "author": "Markus Zusak",
+    "width": 285,
+    "height": 439
+  },
+  "Hai số phận": {
+    "file": "1021.jpg",
+    "source": "https://tiki.vn/sach-hai-so-phan-bia-mem-jeffrey-archer-p249875150.html?spid=249875152",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/product/9e/c6/49/2b9de3bcd69d99a1ec0522c33c9db018.jpg",
+    "author": "Jeffrey Archer",
+    "width": 300,
+    "height": 449
+  },
+  "Suối nguồn": {
+    "file": "1022.jpg",
+    "source": "https://tiki.vn/sach-suoi-nguon-tai-ban-p7982628.html?spid=7982629",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/product/4b/8b/7b/a50779f09d8ea83a225d2048e583a73b.jpg",
+    "author": "Ayn Rand",
+    "width": 300,
+    "height": 300,
+    "crop": [55, 14, 240, 290]
+  },
+  "Bắt trẻ đồng xanh": {
+    "file": "1023.jpg",
+    "source": "https://tiki.vn/bat-tre-dong-xanh-tai-ban-2024-p274302558.html?spid=275069044",
+    "image": "https://salt.tikicdn.com/ts/product/ea/0d/0b/5eeb6965555da2b55a01c0ddc5970f73.jpg",
+    "author": "J. D. Salinger",
+    "width": 600,
+    "height": 600,
+    "crop": [102, 10, 496, 590]
+  },
+  "Trăm năm cô đơn": {
+    "file": "1024.jpg",
+    "source": "https://tiki.vn/sach-tram-nam-co-don-p273691914.html?spid=273691915",
+    "image": "https://salt.tikicdn.com/ts/product/e6/95/e7/276c30977c682d31dbd32a554b3f2858.jpg",
+    "author": "Gabriel Garcia Márquez",
+    "width": 994,
+    "height": 994,
+    "crop": [184, 0, 809, 994]
+  },
+  "Tội ác và hình phạt": {
+    "file": "1025.jpg",
+    "source": "https://tiki.vn/sach-toi-ac-va-hinh-phat-p110448031.html?spid=110448033",
+    "image": "https://salt.tikicdn.com/ts/product/52/49/a8/24e57ef11404ddf84a60773b2e6a10f4.jpg",
+    "author": "Fyodor Dostoyevsky",
+    "width": 900,
+    "height": 900,
+    "crop": [145, 0, 755, 900]
+  },
+  "Đồi gió hú": {
+    "file": "1026.jpg",
+    "source": "https://tiki.vn/sach-doi-gio-hu-tai-ban-p2496281.html?spid=2496329",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/1/4/1457581244405_3861204.u2487.d20161006.t163313.770823.jpg",
+    "author": "Emily Bronte",
+    "width": 300,
+    "height": 474
+  },
+  "Kiêu hãnh và định kiến": {
+    "file": "1027.jpg",
+    "source": "https://tiki.vn/sach-kieu-hanh-va-dinh-kien-jane-austen-p278516481.html?spid=278516482",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/product/69/2f/67/c9cce6c9d0ea2c94dade6a165d54e70e.jpg",
+    "author": "Jane Austen",
+    "width": 300,
+    "height": 453
+  },
+  "Sherlock Holmes toàn tập": {
+    "file": "1028.jpg",
+    "source": "https://tiki.vn/sach-sherlock-holmes-toan-tap-hop-3-tap-p370811.html?spid=12499956",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/1/4/1452834131663_9361288.u84.d20161109.t001619.100747.jpg",
+    "author": "Arthur Conan Doyle",
+    "width": 300,
+    "height": 221,
+    "crop": [31, 15, 263, 207]
+  },
+  "Án mạng trên chuyến tàu tốc hành Phương Đông": {
+    "file": "1029.jpg",
+    "source": "https://tiki.vn/sach-an-mang-tren-chuyen-tau-toc-hanh-phuong-dong-agatha-christie-p192909292.html?spid=192909295",
+    "image": "https://salt.tikicdn.com/cache/w300/media/catalog/product/product/9b/cf/e9/4b8df2c8ff2a835a132874b066fb254e.jpg",
+    "author": "Agatha Christie",
+    "width": 300,
+    "height": 300,
+    "crop": [53, 0, 248, 300]
+  }
+}

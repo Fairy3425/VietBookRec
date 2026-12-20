@@ -3,7 +3,8 @@
 Run from the repository root:
   python -m streamlit run app_demo/app.py
 
-Tabs:
+Public Mode shows an illustrated recommendation demo and the published benchmark.
+With local evaluation data, the app exposes three research views:
   1) Model Comparison: side-by-side Top-10 recommendations.
   2) Interactive Book Sandbox: pick 2-5 Vietnamese books and score via Semantic EASE.
   3) Benchmark Results: holdout leaderboard (`test` & `test2`) and paired statistical tests.
@@ -16,12 +17,13 @@ import re
 import time
 from pathlib import Path
 
-import altair as alt
 import numpy as np
 import pandas as pd
 import streamlit as st
 
 try:
+    from app_demo.benchmark import render_benchmark
+    from app_demo.bookstore import BASELINE, TEMPORAL, render_header, render_recommendations, render_sandbox_books
     from app_demo.holdout_guard import (
         available_ease_snapshots as _available_ease_snapshots,
     )
@@ -35,6 +37,8 @@ try:
         read_final_tables_if_released as _read_final_tables_if_released,
     )
 except ModuleNotFoundError:
+    from benchmark import render_benchmark
+    from bookstore import BASELINE, TEMPORAL, render_header, render_recommendations, render_sandbox_books
     from holdout_guard import (
         available_ease_snapshots as _available_ease_snapshots,
     )
@@ -50,6 +54,7 @@ except ModuleNotFoundError:
 from vbr.data.build import SplitInfo, phase_data
 from vbr.eval.metrics import decompose_ndcg, top_k_from_scores
 from vbr.features.profiles import ENCODER_REVISION, profile_cache_path, profile_version
+from vbr.models.base import Context
 from vbr.models.catalog import public_display_name
 from vbr.models.ease import EASE
 from vbr.protocol import protocol_locked
@@ -184,93 +189,9 @@ def book_name(items: pd.DataFrame, pid: int) -> str:
     return str(items["name"].get(pid, f"#{pid}"))
 
 
-def _contrast_df(section: dict, is_confirmatory: bool) -> pd.DataFrame:
-    rows = []
-    for c in section.values():
-        p = c["pooled"]
-        p_val = c.get("p_holm", p["p_value"]) if is_confirmatory else p["p_value"]
-        p_str = "< 0.0001" if p_val == 0.0 else f"{p_val:.4f}"
-        verdict = p.get("verdict_holm", p["verdict"]) if is_confirmatory else p["verdict"]
-        row = {
-            "Contrast": f"{display_name(c['a'])} − {display_name(c['b'])}",
-            "test Δ": c["test"]["delta"],
-            "test2 Δ": c["test2"]["delta"],
-            "Pooled Δ": p["delta"],
-            "CI 95% Low": p["ci95_low"],
-            "CI 95% High": p["ci95_high"],
-            "p_Holm" if is_confirmatory else "p (bootstrap)": p_str,
-            "Verdict": verdict,
-        }
-        rows.append(row)
-    return pd.DataFrame(rows)
-
-
-def _render_benchmark(final_df: pd.DataFrame, final_report: dict) -> None:
-    st.subheader("Holdout Benchmark Results (test & test2 — 18 Models, 6,094 Unique Users)")
-    st.caption(
-        "Seed-averaged full-catalog metrics loaded directly from `results/summary_test_test2.csv` "
-        "and `results/final_test_test2.json`."
-    )
-
-    view_df = final_df.copy()
-    if "display_en" not in view_df.columns and "slug" in view_df.columns:
-        view_df.insert(0, "display_en", view_df["slug"].map(display_name))
-    view_df = view_df.rename(columns={"display_en": "Model", "slug": "Slug"})
-    show_cols = [
-        "Model",
-        "Slug",
-        "n_seeds",
-        "test_NDCG@20_mean",
-        "test_NDCG@20_sd",
-        "test_Recall@20_mean",
-        "test_Coverage@20_mean",
-        "test2_NDCG@20_mean",
-        "test2_NDCG@20_sd",
-        "test2_Recall@20_mean",
-        "test2_Coverage@20_mean",
-    ]
-    show_cols = [c for c in show_cols if c in view_df.columns]
-    st.dataframe(view_df[show_cols].round(5), hide_index=True, use_container_width=True)
-
-    chart_df = pd.melt(
-        view_df[["Model", "test_NDCG@20_mean", "test2_NDCG@20_mean"]],
-        id_vars="Model",
-        var_name="Window",
-        value_name="NDCG@20",
-    )
-    chart_df["Window"] = chart_df["Window"].map({"test_NDCG@20_mean": "test", "test2_NDCG@20_mean": "test2"})
-    bars = (
-        alt.Chart(chart_df)
-        .mark_bar()
-        .encode(
-            x=alt.X("NDCG@20:Q"),
-            y=alt.Y("Model:N", sort="-x", title=None),
-            color="Window:N",
-            yOffset="Window:N",
-        )
-    )
-    st.altair_chart(bars, use_container_width=True)
-
-    st.subheader("Paired Statistical Comparisons (User-Clustered Bootstrap + Holm Correction)")
-    metric_tab = st.radio("Metric", ["NDCG@20", "Recall@20"], horizontal=True)
-    fam_data = final_report["families"][metric_tab]
-    st.markdown("**Temporal Decay Family**")
-    st.dataframe(_contrast_df(fam_data["time"], True).round(5), hide_index=True, use_container_width=True)
-    st.markdown("**Semantic Representation Family**")
-    st.dataframe(_contrast_df(fam_data["semantic"], True).round(5), hide_index=True, use_container_width=True)
-
-    with st.expander("Additional Ablation & Comparison Contrasts", expanded=False):
-        st.dataframe(_contrast_df(fam_data["exploratory"], False).round(5), hide_index=True, use_container_width=True)
-
-
 @st.cache_resource(show_spinner="Initializing synthetic CPU demo fixture...")
-def _load_public_synthetic_bundle() -> tuple[object, dict[str, np.ndarray], list[str], dict[str, np.ndarray], np.ndarray]:
-    import sys
-
-    repo_root = str(Path(__file__).resolve().parent.parent)
-    if repo_root not in sys.path:
-        sys.path.insert(0, repo_root)
-    from scripts.quickstart_cpu import SYNTHETIC_TITLES, build_synthetic_fixture
+def _load_public_synthetic_bundle() -> tuple[Context, dict[str, np.ndarray], dict[str, np.ndarray], np.ndarray]:
+    from scripts.quickstart_cpu import build_synthetic_fixture
 
     from vbr.models import REGISTRY
     from vbr.models.catalog import resolve_model_name
@@ -279,80 +200,63 @@ def _load_public_synthetic_bundle() -> tuple[object, dict[str, np.ndarray], list
     eval_idx = np.arange(len(ctx.users))
     seen_mask = ctx.R[eval_idx].toarray() > 0
     tops: dict[str, np.ndarray] = {}
-    ease_B = np.zeros((len(ctx.items), len(ctx.items)), dtype=np.float64)
     specs = [
-        ("UserKNN", "user-knn", {"k": 20, "shrinkage": 5.0, "idf": True}),
+        (BASELINE, "user-knn", {"k": 20, "shrinkage": 5.0, "idf": True}),
         (
-            "Time-Weighted UserKNN",
+            TEMPORAL,
             "time-weighted-user-knn",
             {"k": 20, "shrinkage": 5.0, "idf": True, "half_life_sim": 180.0, "half_life_nb": 90.0},
-        ),
-        (
-            "Semantic EASE",
-            "semantic-ease",
-            {"ridge": 10.0, "half_life_days": 90.0, "rho": 0.2, "prior_k": 10, "item_source": "qwen"},
         ),
     ]
     for label, slug, params in specs:
         m = REGISTRY[resolve_model_name(slug)](**params).fit(ctx, seed=17)
-        top_pos = top_k_from_scores(m.score(eval_idx), seen_mask, k=10)
+        top_pos = top_k_from_scores(m.score(eval_idx), seen_mask, k=len(ctx.items))
         tops[label] = np.where(top_pos >= 0, ctx.items[np.maximum(top_pos, 0)], -1)
-        if slug == "semantic-ease":
-            ease_B = np.asarray(m.B, dtype=np.float64)
-    return ctx, targets, SYNTHETIC_TITLES, tops, ease_B
+    semantic = REGISTRY[resolve_model_name("semantic-ease")](
+        ridge=10.0, half_life_days=90.0, rho=0.2, prior_k=10, item_source="qwen",
+    ).fit(ctx, seed=17)
+    ease_B = np.asarray(semantic.B, dtype=np.float64)
+    return ctx, targets, tops, ease_B
 
 
 def _render_public_demo() -> None:
-    st.info(
-        "**Interactive Public Mode:** Tabs 1 & 2 run live on CPU using a built-in synthetic Vietnamese book catalog "
-        "(no raw data or GPU required). Tab 3 displays the full holdout benchmark results from `results/`."
-    )
-    ctx, _targets, titles, tops, ease_B = _load_public_synthetic_bundle()
-    t1, t2, t3 = st.tabs(
-        [
-            "1 · Model Comparison",
-            "2 · Interactive Book Sandbox",
-            "3 · Benchmark Results",
-        ]
-    )
-    with t1:
-        u = st.selectbox("Select sample user", list(ctx.users[:20]))
-        u_idx = int(np.where(ctx.users == u)[0][0])
-        hist_items = ctx.items[ctx.R[u_idx].indices]
-        st.markdown("**Purchase history before cutoff:** " + ", ".join(titles[int(p) - 1000] for p in hist_items))
-        cols = st.columns(len(tops))
-        for col, (label, top_mat) in zip(cols, tops.items(), strict=True):
-            col.markdown(f"**{label}**")
-            for r, pid in enumerate(top_mat[u_idx][:5], 1):
-                col.markdown(f"{r}. {titles[int(pid) - 1000]}")
-    with t2:
-        st.caption("Instant CPU scoring with **Semantic EASE** over the sample Vietnamese book catalog.")
-        picks = st.multiselect(
-            "Pick 2–5 books you enjoy",
-            list(range(len(titles))),
-            default=[0, 1],
-            max_selections=5,
-            format_func=lambda i: titles[i],
-        )
-        if picks:
-            sc = EASE.score_sandbox(picks, ease_B)
-            for rank, j in enumerate(np.argsort(-sc)[:5], 1):
-                st.markdown(f"**{rank}. {titles[int(j)]}** *(score: {sc[int(j)]:.4f})*")
-    with t3:
+    import sys
+
+    repo_root = str(Path(__file__).resolve().parent.parent)
+    if repo_root not in sys.path:
+        sys.path.insert(0, repo_root)
+    from scripts.quickstart_cpu import SYNTHETIC_TITLES
+
+    render_header()
+    recommendations, benchmark = st.tabs(["Gợi ý sách", "Benchmark"])
+    with recommendations:
+        ctx, targets, tops, ease_B = _load_public_synthetic_bundle()
+        render_recommendations(ctx, targets, SYNTHETIC_TITLES, tops)
+        with st.expander("Thử gợi ý theo gu đọc (Semantic EASE)"):
+            st.caption("Danh mục mẫu. Chọn sách yêu thích để xem 5 gợi ý từ Semantic EASE.")
+            picks = st.multiselect(
+                "Chọn 2–5 cuốn bạn thích",
+                list(range(len(SYNTHETIC_TITLES))),
+                default=[0, 1],
+                max_selections=5,
+                format_func=lambda i: SYNTHETIC_TITLES[i],
+            )
+            if len(picks) >= 2:
+                render_sandbox_books(SYNTHETIC_TITLES, EASE.score_sandbox(picks, ease_B))
+    with benchmark:
         released = _holdout_released(RUNS, results_dir=RESULTS)
         final_df, final_report = load_final_tables(released) if released else (None, None)
         if released and final_df is not None and final_report is not None:
-            _render_benchmark(final_df, final_report)
+            render_benchmark(final_df, final_report)
         else:
             st.warning("Holdout benchmark tables require a locked `PROTOCOL.md` and `results/final_test_test2.json`.")
 
 
-# --------------------------------------------------------------------------- UI
-st.title("VietBookRec — Temporal & Semantic Vietnamese Book Recommendation")
-
-if not (PROCESSED / "split.json").exists():
+if not (PROCESSED / "split.json").exists() or not (HOLDOUT_DIR.exists() or VAL_DIR.exists()):
     _render_public_demo()
     st.stop()
+
+st.title("VietBookRec — Temporal & Semantic Vietnamese Book Recommendation")
 
 with st.sidebar:
     st.header("Settings")
@@ -522,7 +426,7 @@ with tab3:
     released = _holdout_released(RUNS, results_dir=RESULTS)
     final_df, final_report = load_final_tables(released) if released else (None, None)
     if released and final_df is not None and final_report is not None:
-        _render_benchmark(final_df, final_report)
+        render_benchmark(final_df, final_report)
 
     if len(models) >= 2:
         st.divider()

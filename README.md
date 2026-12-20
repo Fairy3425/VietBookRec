@@ -78,15 +78,14 @@ python scripts/quickstart_cpu.py
 
 ## Interactive Streamlit Demo
 
-Launch the 3-tab interactive demo:
+Launch the interactive demo:
 
 ```bash
 python -m streamlit run app_demo/app.py
 ```
 
-- **Tab 1 — Model Comparison:** Side-by-side Top-K recommendations across collaborative, temporal, and semantic models.
-- **Tab 2 — Interactive Book Sandbox:** Select 2–5 favorite Vietnamese books and get real-time CPU recommendations powered by **Semantic EASE**.
-- **Tab 3 — Benchmark Results:** Interactive leaderboard, window comparison charts, and paired bootstrap / Holm statistical tables loaded directly from `results/`.
+- **Gợi ý sách:** Select a sample profile, compare the Top-5 for UserKNN and Time-Weighted UserKNN, and reveal a simulated later purchase. Expand the Semantic EASE sandbox to try recommendations from 2–5 favorite books.
+- **Benchmark:** Interactive leaderboard, window comparison charts, and paired bootstrap / Holm statistical tables loaded directly from `results/`.
 
 Works immediately out-of-the-box in Public Mode without requiring local datasets or GPU checkpoints.
 
@@ -104,7 +103,7 @@ pytest -q
 ## Repository Structure
 
 ```text
-├── app_demo/             # 3-tab interactive Streamlit app & holdout guard
+├── app_demo/             # Interactive Streamlit app & holdout guard
 ├── configs/
 │   ├── data.yaml         # Global temporal split & 5-core settings
 │   ├── benchmark_manifest.json
