@@ -89,7 +89,7 @@ body:has(.bookstore-brand) [data-testid="stMainBlockContainer"] > [data-testid="
   );
 }
 
-body:has(.bookstore-brand) [data-testid="stTabs"] [data-baseweb="tab-list"] {
+body:has(.bookstore-brand) [data-testid="stTabs"] :is([data-baseweb="tab-list"], [role="tablist"]) {
   min-height: clamp(44px, 3.9vw, 76px);
   align-items: flex-end;
   justify-content: flex-end;
@@ -99,7 +99,7 @@ body:has(.bookstore-brand) [data-testid="stTabs"] [data-baseweb="tab-list"] {
   border-bottom: 3px solid var(--bookstore-ink);
 }
 
-body:has(.bookstore-brand) [data-testid="stTabs"] button[role="tab"] {
+body:has(.bookstore-brand) [data-testid="stTabs"] [role="tab"] {
   height: clamp(33px, 2.85vw, 55px);
   padding: 0 clamp(12px, 2.15vw, 38px);
   margin-bottom: 4px;
@@ -107,21 +107,24 @@ body:has(.bookstore-brand) [data-testid="stTabs"] button[role="tab"] {
   color: var(--bookstore-ink);
 }
 
-body:has(.bookstore-brand) [data-testid="stTabs"] button[role="tab"] p {
+body:has(.bookstore-brand) [data-testid="stTabs"] [role="tab"] p {
+  margin: 0;
   font: 500 clamp(13px, 1.5vw, 27px)/1.15 var(--bookstore-sans);
 }
 
-body:has(.bookstore-brand) [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+body:has(.bookstore-brand) [data-testid="stTabs"] [role="tab"]:is([aria-selected="true"], [data-selected]) {
   background: #ad5d3b;
   color: #fff8ed;
 }
 
+body:has(.bookstore-brand) [data-testid="stTabs"] [role="tablist"]::after,
+body:has(.bookstore-brand) [data-testid="stTabs"] .react-aria-SelectionIndicator,
 body:has(.bookstore-brand) [data-baseweb="tab-highlight"],
 body:has(.bookstore-brand) [data-baseweb="tab-border"] {
   display: none;
 }
 
-body:has(.bookstore-brand) [data-testid="stTabs"] [data-baseweb="tab-panel"] {
+body:has(.bookstore-brand) [data-testid="stTabs"] :is([data-baseweb="tab-panel"], [role="tabpanel"]) {
   padding-top: clamp(12px, 1.15vw, 23px);
 }
 
@@ -141,13 +144,19 @@ body:has(.bookstore-brand) [data-testid="stTabs"] [data-testid="stVerticalBlock"
   letter-spacing: -.035em;
 }
 
-[data-testid="stHorizontalBlock"]:has(.bookstore-heading) [data-baseweb="select"] > div {
+[data-testid="stHorizontalBlock"]:has(.bookstore-heading) :is([data-baseweb="select"] > div, [data-testid="stSelectbox"] .react-aria-Group) {
   border: 1px solid var(--bookstore-ink);
   border-radius: 12px;
   background: var(--bookstore-widget);
+  height: auto;
   min-height: clamp(37px, 3vw, 56px);
   color: #18271b;
   font: 500 clamp(13px, 1.28vw, 23px)/1.2 var(--bookstore-sans);
+}
+
+[data-testid="stHorizontalBlock"]:has(.bookstore-heading) [data-testid="stSelectbox"] .react-aria-Group input {
+  color: #18271b;
+  font: inherit;
 }
 
 .bookstore-timeline,
@@ -455,39 +464,39 @@ body:has(.bookstore-brand) [data-testid="stCaptionContainer"] p {
   font: 400 16px/1.5 var(--bookstore-sans);
 }
 
-body:has(.bookstore-brand) [data-testid="stMultiSelect"] [data-baseweb="select"] > div {
+body:has(.bookstore-brand) [data-testid="stMultiSelect"] :is([data-baseweb="select"] > div, .react-aria-Group) {
   min-height: 44px;
   border: 1px solid #788a70;
   background: #fffdf6;
   color: var(--bookstore-ink);
 }
 
-body:has(.bookstore-brand) [data-baseweb="select"] :is(input, svg) {
+body:has(.bookstore-brand) :is([data-baseweb="select"], [data-testid="stSelectbox"], [data-testid="stMultiSelect"]) :is(input, svg) {
   color: var(--bookstore-ink);
 }
 
-body:has(.bookstore-brand) [data-baseweb="select"] input {
+body:has(.bookstore-brand) :is([data-baseweb="select"], [data-testid="stSelectbox"], [data-testid="stMultiSelect"]) input {
   caret-color: var(--bookstore-ink);
 }
 
-body:has(.bookstore-brand) [data-testid="stMultiSelect"] [data-baseweb="tag"] {
+body:has(.bookstore-brand) [data-testid="stMultiSelect"] :is([data-baseweb="tag"], [data-tag]) {
   background: #dbe8d1;
   color: var(--bookstore-ink);
   font: 600 15px/1.2 var(--bookstore-sans);
 }
 
-body:has(.bookstore-brand) [data-baseweb="popover"] [role="listbox"] {
+body:has(.bookstore-brand) :is([data-baseweb="popover"], [data-testid="stSelectboxVirtualDropdown"], [data-testid="stMultiSelectDropdown"]) [role="listbox"] {
   background: var(--bookstore-widget);
   color: var(--bookstore-ink);
 }
 
-body:has(.bookstore-brand) [data-baseweb="popover"] [role="option"] {
+body:has(.bookstore-brand) :is([data-baseweb="popover"], [data-testid="stSelectboxVirtualDropdown"], [data-testid="stMultiSelectDropdown"]) [role="option"] {
   background: var(--bookstore-widget);
   color: var(--bookstore-ink);
   font: 400 16px/1.35 var(--bookstore-sans);
 }
 
-body:has(.bookstore-brand) [data-baseweb="popover"] [role="option"]:is(:hover, [aria-selected="true"]) {
+body:has(.bookstore-brand) :is([data-baseweb="popover"], [data-testid="stSelectboxVirtualDropdown"], [data-testid="stMultiSelectDropdown"]) [role="option"]:is(:hover, [aria-selected="true"], [data-hovered], [data-focused]) {
   background: #e1ead6;
 }
 
@@ -563,7 +572,7 @@ body:has(.bookstore-brand) [data-baseweb="popover"] [role="option"]:is(:hover, [
     gap: 4px;
   }
 
-  body:has(.bookstore-brand) [data-testid="stTabs"] button[role="tab"] {
+  body:has(.bookstore-brand) [data-testid="stTabs"] [role="tab"] {
     padding-inline: 7px;
   }
 
@@ -587,5 +596,21 @@ body:has(.bookstore-brand) [data-baseweb="popover"] [role="option"]:is(:hover, [
 
   .bookstore-outcome-rank {
     font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  [data-testid="stElementContainer"]:has(.bookstore-brand) {
+    height: auto;
+  }
+
+  .bookstore-brand {
+    position: static;
+    padding: 10px 0 6px;
+  }
+
+  body:has(.bookstore-brand) [data-testid="stTabs"] :is([data-baseweb="tab-list"], [role="tablist"]) {
+    min-height: 0;
+    justify-content: flex-start;
   }
 }

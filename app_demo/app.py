@@ -13,7 +13,9 @@ With local evaluation data, the app exposes three research views:
 from __future__ import annotations
 
 import json
+import os
 import re
+import sys
 import time
 from pathlib import Path
 
@@ -21,45 +23,65 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+for _path in (REPO_ROOT / "src", REPO_ROOT):
+    _path_str = str(_path)
+    if _path.exists() and _path_str not in sys.path:
+        sys.path.insert(0, _path_str)
+
 try:
-    from app_demo.benchmark import render_benchmark
-    from app_demo.bookstore import BASELINE, TEMPORAL, render_header, render_recommendations, render_sandbox_books
-    from app_demo.holdout_guard import (
+    from app_demo.benchmark import render_benchmark  # noqa: E402
+    from app_demo.bookstore import (  # noqa: E402
+        BASELINE,
+        TEMPORAL,
+        render_header,
+        render_recommendations,
+        render_sandbox_books,
+    )
+    from app_demo.holdout_guard import (  # noqa: E402
         available_ease_snapshots as _available_ease_snapshots,
     )
-    from app_demo.holdout_guard import (
+    from app_demo.holdout_guard import (  # noqa: E402
         available_phases as _available_phases,
     )
-    from app_demo.holdout_guard import (
+    from app_demo.holdout_guard import (  # noqa: E402
         holdout_released as _holdout_released,
     )
-    from app_demo.holdout_guard import (
+    from app_demo.holdout_guard import (  # noqa: E402
         read_final_tables_if_released as _read_final_tables_if_released,
     )
 except ModuleNotFoundError:
-    from benchmark import render_benchmark
-    from bookstore import BASELINE, TEMPORAL, render_header, render_recommendations, render_sandbox_books
-    from holdout_guard import (
+    from benchmark import render_benchmark  # noqa: E402
+    from bookstore import (  # noqa: E402
+        BASELINE,
+        TEMPORAL,
+        render_header,
+        render_recommendations,
+        render_sandbox_books,
+    )
+    from holdout_guard import (  # noqa: E402
         available_ease_snapshots as _available_ease_snapshots,
     )
-    from holdout_guard import (
+    from holdout_guard import (  # noqa: E402
         available_phases as _available_phases,
     )
-    from holdout_guard import (
+    from holdout_guard import (  # noqa: E402
         holdout_released as _holdout_released,
     )
-    from holdout_guard import (
+    from holdout_guard import (  # noqa: E402
         read_final_tables_if_released as _read_final_tables_if_released,
     )
-from vbr.data.build import SplitInfo, phase_data
-from vbr.eval.metrics import decompose_ndcg, top_k_from_scores
-from vbr.features.profiles import ENCODER_REVISION, profile_cache_path, profile_version
-from vbr.models.base import Context
-from vbr.models.catalog import public_display_name
-from vbr.models.ease import EASE
-from vbr.protocol import protocol_locked
+from vbr.data.build import SplitInfo, phase_data  # noqa: E402
+from vbr.eval.metrics import decompose_ndcg, top_k_from_scores  # noqa: E402
+from vbr.features.profiles import ENCODER_REVISION, profile_cache_path, profile_version  # noqa: E402
+from vbr.models.base import Context  # noqa: E402
+from vbr.models.catalog import public_display_name  # noqa: E402
+from vbr.models.ease import EASE  # noqa: E402
+from vbr.protocol import protocol_locked  # noqa: E402
 
-PROCESSED, RUNS, FEATURES, RESULTS = Path("data/processed"), Path("runs"), Path("data/features"), Path("results")
+PROCESSED, RUNS, FEATURES = Path("data/processed"), Path("runs"), Path("data/features")
+RESULTS = Path("results") if Path("results").exists() else REPO_ROOT / "results"
+PROTOCOL_PATH = Path("PROTOCOL.md") if Path("PROTOCOL.md").exists() else REPO_ROOT / "PROTOCOL.md"
 HOLDOUT_DIR = RUNS / "holdout"
 VAL_DIR = RUNS / "val"
 PHONE, EMAIL = re.compile(r"(?<!\d)0\d{9}(?!\d)"), re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
@@ -159,7 +181,7 @@ def load_models(phase: str) -> dict[str, dict]:
 def load_final_tables(_released: bool) -> tuple[pd.DataFrame | None, dict | None]:
     if not _released:
         return None, None
-    return _read_final_tables_if_released(RUNS, results_dir=RESULTS)
+    return _read_final_tables_if_released(RUNS, protocol_path=PROTOCOL_PATH, results_dir=RESULTS)
 
 
 @st.cache_resource(show_spinner="Opening Semantic EASE matrix (mmap)...")
@@ -220,11 +242,6 @@ def _load_public_synthetic_bundle() -> tuple[Context, dict[str, np.ndarray], dic
 
 
 def _render_public_demo() -> None:
-    import sys
-
-    repo_root = str(Path(__file__).resolve().parent.parent)
-    if repo_root not in sys.path:
-        sys.path.insert(0, repo_root)
     from scripts.quickstart_cpu import SYNTHETIC_TITLES
 
     render_header()
@@ -244,7 +261,7 @@ def _render_public_demo() -> None:
             if len(picks) >= 2:
                 render_sandbox_books(SYNTHETIC_TITLES, EASE.score_sandbox(picks, ease_B))
     with benchmark:
-        released = _holdout_released(RUNS, results_dir=RESULTS)
+        released = _holdout_released(RUNS, protocol_path=PROTOCOL_PATH, results_dir=RESULTS)
         final_df, final_report = load_final_tables(released) if released else (None, None)
         if released and final_df is not None and final_report is not None:
             render_benchmark(final_df, final_report)
@@ -252,7 +269,11 @@ def _render_public_demo() -> None:
             st.warning("Holdout benchmark tables require a locked `PROTOCOL.md` and `results/final_test_test2.json`.")
 
 
-if not (PROCESSED / "split.json").exists() or not (HOLDOUT_DIR.exists() or VAL_DIR.exists()):
+def _force_public_demo() -> bool:
+    return os.environ.get("VBR_PUBLIC_DEMO") == "1" or st.query_params.get("mode") == "public"
+
+
+if _force_public_demo() or not (PROCESSED / "split.json").exists() or not (HOLDOUT_DIR.exists() or VAL_DIR.exists()):
     _render_public_demo()
     st.stop()
 
