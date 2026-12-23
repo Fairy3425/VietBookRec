@@ -278,6 +278,75 @@ body:has(.bookstore-brand) [data-testid="stTabs"] [data-testid="stVerticalBlock"
   font: 400 clamp(11px, 1.25vw, 22px)/1.25 var(--bookstore-sans);
 }
 
+.bookstore-weight {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .12rem;
+}
+
+.bookstore-weight-bar {
+  flex: 0 0 56px;
+  min-width: 48px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dfd2b6;
+}
+
+.bookstore-weight-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #456e44;
+}
+
+.bookstore-weight em {
+  color: #2f5133;
+  font: 600 clamp(10px, .92vw, 14px)/1.2 var(--bookstore-sans);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.st-key-bookstore_controls {
+  padding: .75rem 1.05rem .65rem;
+  border: 1px solid var(--bookstore-border);
+  border-radius: clamp(10px, 1vw, 18px);
+  background: var(--bookstore-paper);
+}
+
+.st-key-bookstore_controls [data-testid="stWidgetLabel"] p,
+body:has(.bookstore-brand) [data-testid="stSlider"] [data-testid="stWidgetLabel"] p {
+  color: var(--bookstore-ink);
+  font: 600 14px/1.3 var(--bookstore-sans);
+}
+
+.st-key-bookstore_controls :is([data-baseweb="select"] > div, [data-testid="stSelectbox"] .react-aria-Group, [data-testid="stSelectbox"] [role="group"]) {
+  border: 1px solid #8a957a;
+  border-radius: 10px;
+  background: var(--bookstore-widget);
+  min-height: 40px;
+  color: var(--bookstore-ink);
+  font: 500 15px/1.25 var(--bookstore-sans);
+}
+
+.st-key-bookstore_controls [data-testid="stSelectbox"] .react-aria-Group input {
+  color: var(--bookstore-ink);
+  font: inherit;
+}
+
+body:has(.bookstore-brand) [data-testid="stSlider"] [data-testid="stThumbValue"],
+body:has(.bookstore-brand) [data-testid="stSlider"] [data-testid="stTickBarMin"],
+body:has(.bookstore-brand) [data-testid="stSlider"] [data-testid="stTickBarMax"] {
+  color: var(--bookstore-ink);
+  font: 600 13px/1.2 var(--bookstore-sans);
+}
+
+.st-key-bookstore_controls [data-testid="stCheckbox"] {
+  padding-bottom: .35rem;
+}
+
 .bookstore-shelves {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -288,7 +357,7 @@ body:has(.bookstore-brand) [data-testid="stTabs"] [data-testid="stVerticalBlock"
   position: relative;
   isolation: isolate;
   min-height: clamp(64px, 6.24vw, 125px);
-  padding: clamp(10px, .91vw, 17px) 3.3% .6rem;
+  padding: clamp(10px, .91vw, 17px) 30% .6rem 3.3%;
   border-bottom: 1px solid #d9c7aa;
   background: linear-gradient(100deg, var(--bookstore-paper), var(--bookstore-paper-deep));
 }
@@ -420,10 +489,22 @@ body:has(.bookstore-brand) [data-testid="stTabs"] [data-testid="stVerticalBlock"
 }
 
 .bookstore-outcome-rank {
+  display: grid;
+  justify-items: end;
+  gap: .18rem;
   padding-left: 2.4vw;
   border-left: 1px solid #7f9373;
-  font: bold clamp(20px, 2.9vw, 55px)/1.3 var(--bookstore-serif);
+  font: bold clamp(20px, 2.9vw, 55px)/1.12 var(--bookstore-serif);
   white-space: nowrap;
+}
+
+.bookstore-outcome-rank small {
+  display: inline-block;
+  padding: .16rem .6rem;
+  border-radius: 999px;
+  background: #456e44;
+  color: #fcf6e8;
+  font: 600 clamp(12px, 1.05vw, 17px)/1.25 var(--bookstore-sans);
 }
 
 .st-key-bookstore_reveal [data-baseweb="checkbox"]:has(input:checked) > div:first-child {
@@ -596,6 +677,11 @@ body:has(.bookstore-brand) :is([data-baseweb="popover"], [data-testid="stSelectb
 
   .bookstore-outcome-rank {
     font-size: 16px;
+  }
+
+  .bookstore-weight-bar {
+    flex-basis: 40px;
+    min-width: 40px;
   }
 }
 

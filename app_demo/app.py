@@ -32,8 +32,9 @@ for _path in (REPO_ROOT / "src", REPO_ROOT):
 try:
     from app_demo.benchmark import render_benchmark  # noqa: E402
     from app_demo.bookstore import (  # noqa: E402
-        BASELINE,
+        SEMANTIC_EASE,
         TEMPORAL,
+        TIME_EASE,
         render_header,
         render_recommendations,
         render_sandbox_books,
@@ -53,8 +54,9 @@ try:
 except ModuleNotFoundError:
     from benchmark import render_benchmark  # noqa: E402
     from bookstore import (  # noqa: E402
-        BASELINE,
+        SEMANTIC_EASE,
         TEMPORAL,
+        TIME_EASE,
         render_header,
         render_recommendations,
         render_sandbox_books,
@@ -212,7 +214,7 @@ def book_name(items: pd.DataFrame, pid: int) -> str:
 
 
 @st.cache_resource(show_spinner="Initializing synthetic CPU demo fixture...")
-def _load_public_synthetic_bundle() -> tuple[Context, dict[str, np.ndarray], dict[str, np.ndarray], np.ndarray]:
+def _load_public_synthetic_bundle() -> tuple[Context, dict[str, np.ndarray], np.ndarray, np.ndarray]:
     from scripts.quickstart_cpu import build_synthetic_fixture
 
     from vbr.models import REGISTRY
@@ -221,24 +223,39 @@ def _load_public_synthetic_bundle() -> tuple[Context, dict[str, np.ndarray], dic
     ctx, targets = build_synthetic_fixture()
     eval_idx = np.arange(len(ctx.users))
     seen_mask = ctx.R[eval_idx].toarray() > 0
-    tops: dict[str, np.ndarray] = {}
-    specs = [
-        (BASELINE, "user-knn", {"k": 20, "shrinkage": 5.0, "idf": True}),
-        (
-            TEMPORAL,
-            "time-weighted-user-knn",
-            {"k": 20, "shrinkage": 5.0, "idf": True, "half_life_sim": 180.0, "half_life_nb": 90.0},
-        ),
-    ]
-    for label, slug, params in specs:
-        m = REGISTRY[resolve_model_name(slug)](**params).fit(ctx, seed=17)
-        top_pos = top_k_from_scores(m.score(eval_idx), seen_mask, k=len(ctx.items))
-        tops[label] = np.where(top_pos >= 0, ctx.items[np.maximum(top_pos, 0)], -1)
+    m = REGISTRY[resolve_model_name("user-knn")](k=20, shrinkage=5.0, idf=True).fit(ctx, seed=17)
+    top_pos = top_k_from_scores(m.score(eval_idx), seen_mask, k=len(ctx.items))
+    baseline = np.where(top_pos >= 0, ctx.items[np.maximum(top_pos, 0)], -1)
     semantic = REGISTRY[resolve_model_name("semantic-ease")](
         ridge=10.0, half_life_days=90.0, rho=0.2, prior_k=10, item_source="qwen",
     ).fit(ctx, seed=17)
     ease_B = np.asarray(semantic.B, dtype=np.float64)
-    return ctx, targets, tops, ease_B
+    return ctx, targets, baseline, ease_B
+
+
+@st.cache_data(show_spinner=False)
+def _compute_public_comparison(model_name: str, half_life_days: float | None) -> np.ndarray:
+    from vbr.models import REGISTRY
+    from vbr.models.catalog import resolve_model_name
+
+    ctx, _, _, _ = _load_public_synthetic_bundle()
+    eval_idx = np.arange(len(ctx.users))
+    seen_mask = ctx.R[eval_idx].toarray() > 0
+    if model_name == TEMPORAL:
+        sim_hl = None if half_life_days is None else float(half_life_days) * 2.0
+        slug = "user-knn" if half_life_days is None else "time-weighted-user-knn"
+        params = {"k": 20, "shrinkage": 5.0, "idf": True, "half_life_sim": sim_hl, "half_life_nb": half_life_days}
+    elif model_name == TIME_EASE:
+        slug = "ease" if half_life_days is None else "time-weighted-ease"
+        params = {"ridge": 10.0, "half_life_days": half_life_days}
+    elif model_name == SEMANTIC_EASE:
+        slug = "semantic-ease"
+        params = {"ridge": 10.0, "half_life_days": half_life_days, "rho": 0.2, "prior_k": 10, "item_source": "qwen"}
+    else:
+        slug, params = "user-knn", {"k": 20, "shrinkage": 5.0, "idf": True}
+    m = REGISTRY[resolve_model_name(slug)](**params).fit(ctx, seed=17)
+    top_pos = top_k_from_scores(m.score(eval_idx), seen_mask, k=len(ctx.items))
+    return np.where(top_pos >= 0, ctx.items[np.maximum(top_pos, 0)], -1)
 
 
 def _render_public_demo() -> None:
@@ -247,8 +264,8 @@ def _render_public_demo() -> None:
     render_header()
     recommendations, benchmark = st.tabs(["Gợi ý sách", "Benchmark"])
     with recommendations:
-        ctx, targets, tops, ease_B = _load_public_synthetic_bundle()
-        render_recommendations(ctx, targets, SYNTHETIC_TITLES, tops)
+        ctx, targets, baseline, ease_B = _load_public_synthetic_bundle()
+        render_recommendations(ctx, targets, SYNTHETIC_TITLES, baseline, _compute_public_comparison)
         with st.expander("Thử gợi ý theo gu đọc (Semantic EASE)"):
             st.caption("Danh mục mẫu. Chọn sách yêu thích để xem 5 gợi ý từ Semantic EASE.")
             picks = st.multiselect(
